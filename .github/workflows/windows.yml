@@ -1,0 +1,48 @@
+name: Build Windows EXE
+on:
+  push:
+    branches: [main]
+    paths: ["windows/**", ".github/workflows/windows.yml"]
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -r windows/requirements.txt
+      - name: Build portable EXE
+        working-directory: windows
+        run: >
+          pyinstaller --noconfirm --clean --onefile --windowed
+          --name app-updater-windows --icon assets/icon.ico
+          --version-file version_info.txt
+          --exclude-module tkinter --exclude-module unittest
+          app_updater.py
+      - name: Self-test (registry + sources)
+        working-directory: windows
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath dist\app-updater-windows.exe -ArgumentList '--selftest', "$PWD\selftest.json" -Wait -PassThru
+          Get-Content selftest.json -Encoding utf8
+          if (-not (Test-Path selftest.json)) { exit 1 }
+          $j = Get-Content selftest.json -Raw -Encoding utf8 | ConvertFrom-Json
+          if ($j.installed_count -lt 1) { Write-Error "registry read failed"; exit 1 }
+          (Get-Item dist\app-updater-windows.exe).Length
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-updater-windows
+          path: windows/dist/app-updater-windows.exe
+      - name: Attach to release
+        if: github.event_name == 'release'
+        shell: bash
+        run: gh release upload "${{ github.event.release.tag_name }}" windows/dist/app-updater-windows.exe --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

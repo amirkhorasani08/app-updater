@@ -3,3 +3,7 @@ build/
 *.keystore
 .pass
 *.idsig
+windows/dist/
+__pycache__/
+*.spec
+selftest.json
