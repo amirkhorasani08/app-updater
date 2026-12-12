@@ -1,17 +1,39 @@
-# App Updater – Android update checker for Google Play, Cafe Bazaar, Myket, GitHub & F-Droid
+# App Updater – update checker for Android & Windows (Google Play, Cafe Bazaar, Myket, GitHub, F-Droid, Soft98, YasDL)
 
 **English** · [فارسی](README.fa.md) · [العربية](README.ar.md) · [Español](README.es.md)
 
 [![Download APK](https://img.shields.io/badge/Download-APK-2ea44f?logo=android)](https://github.com/amirkhorasani08/app-updater/releases/latest/download/app-updater.apk)
+[![Download Windows EXE](https://img.shields.io/badge/Download-Windows%20EXE-0078D6?logo=windows)](https://github.com/amirkhorasani08/app-updater/releases/latest/download/app-updater-windows.exe)
 [![Latest release](https://img.shields.io/github/v/release/amirkhorasani08/app-updater)](https://github.com/amirkhorasani08/app-updater/releases/latest)
 
 **App Updater** is a lightweight, free Android app that scans every app installed on your phone, finds where each one came from (Google Play, Cafe Bazaar, Myket, Xiaomi GetApps or a manual APK) and checks for newer versions on **Google Play, Cafe Bazaar, Myket, GitHub Releases, F-Droid and IzzyOnDroid** – all in one list. Update sideloaded and open-source apps with one tap, without visiting each store.
 
 ## ⬇️ Download
 
-**[Download App Updater APK](https://github.com/amirkhorasani08/app-updater/releases/latest/download/app-updater.apk)** (Android 7.0+, about 75 KB) – or see all versions on the [Releases page](https://github.com/amirkhorasani08/app-updater/releases).
+- 📱 **Android:** [app-updater.apk](https://github.com/amirkhorasani08/app-updater/releases/latest/download/app-updater.apk) (Android 7.0+, about 75 KB)
+- 🪟 **Windows 10/11:** [app-updater-windows.exe](https://github.com/amirkhorasani08/app-updater/releases/latest/download/app-updater-windows.exe) (portable, no install needed)
 
-## Features
+All versions: [Releases page](https://github.com/amirkhorasani08/app-updater/releases).
+
+## 🪟 Windows version
+
+A portable `.exe` for Windows 10/11 with a **Persian (RTL) interface**. It reads every installed program (name and version) from the registry – HKLM and HKCU `Uninstall` keys, including `WOW6432Node` – and looks for a newer version in this fixed order, stopping at the first source that has one:
+
+1. **Soft98** (soft98.ir)
+2. **YasDL** (yasdl.com)
+3. **Mihan Download** (mihandownload.com)
+4. **GitHub Releases**
+
+An option in Settings searches all four sources instead.
+
+- Each program shows the four source icons: colored = that source has a newer version, grey = not newer / not found.
+- **Update button:** for Soft98, YasDL and Mihan Download it opens that site's download page in your browser. For GitHub you can **download inside the app**: it picks the Windows file of the release (exe, msi or zip, x64 preferred), lets you choose when there are several, saves it to your *Downloads* folder with a progress bar and opens the folder – it never runs the installer by itself. "Open release page" is always there too.
+- Rescan button, search box, "updates only" filter, right-click to set a program's GitHub repo (`owner/repo`).
+- Settings: sources on/off, search all sources, system components, parallel checks, optional GitHub token. Guide and About included.
+- Soft98 and YasDL show a captcha page to IPs outside Iran; if you use a VPN and see that note, turn it off for those two sources.
+- Built automatically by GitHub Actions (`.github/workflows/windows.yml`, Python + PySide6 + PyInstaller on `windows-latest`). Source: [`windows/`](windows/).
+
+## Android features
 
 - 🔎 **One scan for all apps** – detects the install source of every installed app.
 - 🏪 **Six sources** – Google Play, Cafe Bazaar, Myket, GitHub Releases, F-Droid, IzzyOnDroid.
@@ -45,11 +67,13 @@
 
 ## Build
 
-No Gradle needed: `aapt → javac → d8 → zipalign → apksigner`. See `build.sh` for the required environment variables (JDK 17, Android API 34 `android.jar`, `d8.jar`, `apksigner.jar`, your keystore).
+Android – no Gradle needed: `aapt → javac → d8 → zipalign → apksigner`. See `build.sh` for the required environment variables (JDK 17, Android API 34 `android.jar`, `d8.jar`, `apksigner.jar`, your keystore).
+
+Windows – `pip install -r windows/requirements.txt`, then `pyinstaller --onefile --windowed --icon windows/assets/icon.ico windows/app_updater.py` (or just push: the workflow builds the EXE and attaches it to each release).
 
 ## Author
 
 - GitHub: [@amirkhorasani08](https://github.com/amirkhorasani08)
 - X (Twitter): [@amirkhorasani63](https://x.com/amirkhorasani63)
 
-**Keywords:** android app updater, update checker, apk updater, github releases updater, f-droid, izzyondroid, cafe bazaar, myket, google play, check app updates, sideloaded apps, open source android apps
+**Keywords:** windows app updater, windows software update checker, soft98, yasdl, mihandownload, portable exe updater, github releases downloader, android app updater, update checker, apk updater, github releases updater, f-droid, izzyondroid, cafe bazaar, myket, google play, check app updates, sideloaded apps, open source android apps

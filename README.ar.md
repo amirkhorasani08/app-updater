@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# App Updater – فاحص تحديثات تطبيقات أندرويد من جوجل بلاي وكافه بازار ومايكت وغيت هاب وF-Droid
+# App Updater – فاحص تحديثات تطبيقات أندرويد وويندوز من جوجل بلاي وكافه بازار ومايكت وغيت هاب وSoft98 وYasDL
 
 [English](README.md) · [فارسی](README.fa.md) · **العربية** · [Español](README.es.md)
 
@@ -8,9 +8,20 @@
 
 ## ⬇️ التنزيل
 
-**[تنزيل ملف APK لتطبيق App Updater](https://github.com/amirkhorasani08/app-updater/releases/latest/download/app-updater.apk)** (أندرويد 7 فما فوق، نحو 75 كيلوبايت) – أو كل الإصدارات في [صفحة الإصدارات](https://github.com/amirkhorasani08/app-updater/releases).
+- 📱 **أندرويد:** [app-updater.apk](https://github.com/amirkhorasani08/app-updater/releases/latest/download/app-updater.apk) (أندرويد 7 فما فوق، نحو 75 كيلوبايت)
+- 🪟 **ويندوز 10/11:** [app-updater-windows.exe](https://github.com/amirkhorasani08/app-updater/releases/latest/download/app-updater-windows.exe) (محمول، بلا تثبيت)
 
-## المزايا
+كل الإصدارات في [صفحة الإصدارات](https://github.com/amirkhorasani08/app-updater/releases).
+
+## 🪟 نسخة ويندوز
+
+ملف `exe` محمول لويندوز 10/11 **بواجهة فارسية فقط (من اليمين لليسار)**. يقرأ البرامج المثبّتة واسمها وإصدارها من السجل (مفاتيح Uninstall في HKLM وHKCU مع WOW6432Node) ويبحث عن إصدار أحدث بهذا الترتيب، ويتوقف عند أول مصدر فيه تحديث: **Soft98** ثم **YasDL** ثم **Mihan Download** ثم **إصدارات غيت هاب** (يمكن البحث في كل المصادر من الإعدادات).
+
+- أيقونة المصدر الذي فيه تحديث ملوّنة، والبقية رمادية؛ وزر لإعادة الفحص.
+- زر التحديث يفتح صفحة التنزيل في Soft98 وYasDL وMihan Download في المتصفح. ومن غيت هاب يمكن **التنزيل داخل البرنامج**: يختار ملف ويندوز (exe أو msi أو zip، ويفضّل x64)، ويسألك إن وُجد أكثر من ملف، ويحفظه في مجلد Downloads مع شريط تقدّم ثم يفتح المجلد دون تشغيل المثبّت تلقائياً؛ مع خيار «فتح صفحة الإصدار».
+- الإعدادات: المصادر، البحث في كل المصادر، رمز غيت هاب اختياري، الدليل، حول.
+
+## مزايا نسخة أندرويد
 
 - 🔎 فحص واحد لكل التطبيقات مع تحديد مصدر التثبيت
 - 🏪 ستة مصادر: جوجل بلاي، كافه بازار، مايكت، غيت هاب، F-Droid، IzzyOnDroid
