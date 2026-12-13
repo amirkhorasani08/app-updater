@@ -21,13 +21,12 @@ A portable `.exe` for Windows 10/11 with a **Persian (RTL) interface**. It reads
 
 1. **Soft98** (soft98.ir)
 2. **YasDL** (yasdl.com)
-3. **Mihan Download** (mihandownload.com)
-4. **GitHub Releases**
+3. **GitHub Releases**
 
-An option in Settings searches all four sources instead.
+An option in Settings searches all three sources instead.
 
-- Each program shows the four source icons: colored = that source has a newer version, grey = not newer / not found.
-- **Update button:** for Soft98, YasDL and Mihan Download it opens that site's download page in your browser. For GitHub you can **download inside the app**: it picks the Windows file of the release (exe, msi or zip, x64 preferred), lets you choose when there are several, saves it to your *Downloads* folder with a progress bar and opens the folder – it never runs the installer by itself. "Open release page" is always there too.
+- Each program shows the three source icons: colored = that source has a newer version, grey = not newer / not found.
+- **Update button:** for Soft98 and YasDL it opens that site's download page in your browser. For GitHub you can **download inside the app**: it picks the Windows file of the release (exe, msi or zip, x64 preferred), lets you choose when there are several, saves it to your *Downloads* folder with a progress bar and opens the folder – it never runs the installer by itself. "Open release page" is always there too.
 - Rescan button, search box, "updates only" filter, right-click to set a program's GitHub repo (`owner/repo`).
 - Settings: sources on/off, search all sources, system components, parallel checks, optional GitHub token. Guide and About included.
 - Soft98 and YasDL show a captcha page to IPs outside Iran; if you use a VPN and see that note, turn it off for those two sources.
@@ -76,4 +75,4 @@ Windows – `pip install -r windows/requirements.txt`, then `pyinstaller --onefi
 - GitHub: [@amirkhorasani08](https://github.com/amirkhorasani08)
 - X (Twitter): [@amirkhorasani63](https://x.com/amirkhorasani63)
 
-**Keywords:** windows app updater, windows software update checker, soft98, yasdl, mihandownload, portable exe updater, github releases downloader, android app updater, update checker, apk updater, github releases updater, f-droid, izzyondroid, cafe bazaar, myket, google play, check app updates, sideloaded apps, open source android apps
+**Keywords:** windows app updater, windows software update checker, soft98, yasdl, portable exe updater, github releases downloader, android app updater, update checker, apk updater, github releases updater, f-droid, izzyondroid, cafe bazaar, myket, google play, check app updates, sideloaded apps, open source android apps

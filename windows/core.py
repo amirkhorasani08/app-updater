@@ -2,7 +2,7 @@
 """App Updater for Windows - core logic (no GUI).
 
 Reads installed programs from the Windows registry and looks for newer
-versions on soft98.ir, yasdl.com, mihandownload.com and GitHub Releases,
+versions on soft98.ir, yasdl.com and GitHub Releases,
 in that order.
 """
 import html
@@ -16,7 +16,7 @@ import urllib.parse
 import requests
 
 APP_NAME = "App Updater"
-APP_VERSION = "1.7"
+APP_VERSION = "1.8"
 REPO_URL = "https://github.com/amirkhorasani08/app-updater"
 AUTHOR_GITHUB = "https://github.com/amirkhorasani08"
 AUTHOR_X = "https://x.com/amirkhorasani63"
@@ -25,17 +25,15 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
 # Fixed check order requested by the user.
-SOURCE_ORDER = ["soft98", "yasdl", "mihan", "github"]
+SOURCE_ORDER = ["soft98", "yasdl", "github"]
 SOURCE_NAMES = {
     "soft98": "سافت۹۸",
     "yasdl": "یاس دانلود",
-    "mihan": "میهن دانلود",
     "github": "گیت‌هاب",
 }
 SOURCE_SITES = {
     "soft98": "https://soft98.ir/",
     "yasdl": "https://www.yasdl.com/",
-    "mihan": "https://mihandownload.com/",
     "github": "https://github.com/",
 }
 
@@ -54,7 +52,7 @@ DEFAULT_SETTINGS = {
     "threads": 6,
     "github_token": "",
     "github_search": True,
-    "enabled": {"soft98": True, "yasdl": True, "mihan": True, "github": True},
+    "enabled": {"soft98": True, "yasdl": True, "github": True},
     "repos": {},  # normalized app name -> owner/repo set by the user
 }
 
@@ -309,7 +307,6 @@ def anchors(page, base, url_re):
 
 SOFT98_POST = re.compile(r"^https?://(?:www\.)?soft98\.ir/(?!tags/|page/|user/|index\.php)[^?#]*?/?\d+-[^/?#]+\.html$", re.I)
 YASDL_POST = re.compile(r"^https?://(?:www\.)?yasdl\.com/\d+/[^/?#]+\.html$", re.I)
-MIHAN_POST = re.compile(r"^https?://(?:www\.)?mihandownload\.com/(?!(?:category|tag|page|search|singer|singers|style|lang|albums|account|wp-|advertisement|software|mobile-soft)\b)[^/?#]+/?$", re.I)
 
 
 def search_soft98(q):
@@ -359,10 +356,6 @@ def search_yasdl(q):
     return _wp_search("https://www.yasdl.com/", q, YASDL_POST)
 
 
-def search_mihan(q):
-    return _wp_search("https://mihandownload.com/", q, MIHAN_POST)
-
-
 def page_title(url):
     r, page = fetch(url)
     for pat in (r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)',
@@ -375,7 +368,7 @@ def page_title(url):
     return ""
 
 
-SITE_SEARCH = {"soft98": search_soft98, "yasdl": search_yasdl, "mihan": search_mihan}
+SITE_SEARCH = {"soft98": search_soft98, "yasdl": search_yasdl}
 
 # ---------------------------------------------------------------- github
 
